@@ -1,0 +1,12 @@
+name: Gerar PKG
+on: [push, workflow_dispatch]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker run --rm -v "$PWD":/build -w /build hldtux/ps3dev-sdl2 bash build.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: anarch-pkg
+          path: "*.pkg"
