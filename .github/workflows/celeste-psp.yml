@@ -8,7 +8,7 @@ jobs:
       - run: |
           docker run --rm -v "$PWD/src":/src -w /src pspdev/pspdev sh -c "
             apk add --no-cache cmake make &&
-            mkdir -p build && cd build && psp-cmake .. && make"
+            mkdir -p build && cd build && psp-cmake -DCELESTE_P8_ENABLE_AUDIO=ON .. && make"
       - run: |
           mkdir -p out/PSP/GAME/Celeste
           cp "$(find src/build -name EBOOT.PBP | head -1)" out/PSP/GAME/Celeste/
